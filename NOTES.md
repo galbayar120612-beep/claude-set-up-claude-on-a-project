@@ -19,10 +19,6 @@
 
 **Their limit:** the force-push rules match the start of a command, so `git push origin main --force` gets past them. The ask rule still catches it, because it covers every `git push`.
 
-## Also changed
-
-I fixed `.gitignore`. Some lines were indented, and Git treats leading spaces as part of the name, so `.env` and `.claude/settings.local.json` were not being ignored.
-
 ## Checks
 
 - `claude --version` runs (2.1.358)

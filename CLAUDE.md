@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-A small Express 4 REST API for listing, fetching and creating users, with in-memory data.
+A small Express 4 REST API for listing, fetching and creating users, plus a health check, with in-memory data.
 
 ## Commands
 
@@ -9,9 +9,6 @@ npm install     # first time only; test and lint fail without it
 npm run dev     # http://localhost:3000, restarts on file changes
 npm test        # node --test
 npm run lint    # eslint .
-
-node --test tests/users.test.js    # one test file
-node --test --test-name-pattern="404" tests/users.test.js    # one test by name
 ```
 
 CI runs lint, then tests. Run both before calling a change done.
@@ -26,5 +23,6 @@ CI runs lint, then tests. Run both before calling a change done.
 
 ## Architecture
 
-- `server.js` is the entry point. It mounts one router per resource from `routes/`, and listens only when run directly, so tests import `app` without opening a port.
+- `server.js` is the entry point. It mounts the routers and listens only when run directly, so tests import `app` without opening a port.
+- Each resource has its own route file in `routes/` (`users.js`, `health.js`).
 - `db/store.js` holds all data in memory. It resets on restart, and tests in the same file share its state.
